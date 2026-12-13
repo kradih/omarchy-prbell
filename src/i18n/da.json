@@ -1,0 +1,53 @@
+{
+  "%Ln of mine": {
+    "one": "%Ln af mine",
+    "other": "%Ln af mine"
+  },
+  "%Ln to review": {
+    "one": "%Ln til gennemgang",
+    "other": "%Ln til gennemgang"
+  },
+  "%Ln unread threads": {
+    "one": "%Ln ulæst tråd",
+    "other": "%Ln ulæste tråde"
+  },
+  "Alerts off": "Beskeder slået fra",
+  "All caught up": "Alt er læst",
+  "Checking GitHub…": "Tjekker GitHub…",
+  "Close panel or hide in tray": "Luk panelet eller skjul i bakken",
+  "Comments": "Kommentarer",
+  "Could not deliver a desktop notification.": "Kunne ikke sende en skrivebordsbesked.",
+  "Could not open your browser.": "Kunne ikke åbne din browser.",
+  "Could not reach GitHub. Check your connection and gh auth status.": "Kunne ikke kontakte GitHub. Tjek forbindelsen og kør gh auth status.",
+  "Could not read or save preferences.": "Kunne ikke læse eller gemme indstillinger.",
+  "Desktop notifications": "Skrivebordsbeskeder",
+  "Done": "Færdig",
+  "GitHub  ·  Updated at %1": "GitHub  ·  Opdateret kl. %1",
+  "GitHub denied access. Check repo and notifications permissions in gh.": "GitHub nægtede adgang. Tjek rettighederne repo og notifications i gh.",
+  "GitHub rate limit reached. PR Bell will retry automatically.": "GitHubs grænse er nået. PR Bell prøver igen automatisk.",
+  "GitHub returned an unexpected response.": "GitHub gav et uventet svar.",
+  "GitHub returned incomplete results. Try again later.": "GitHub gav ufuldstændige resultater. Prøv igen senere.",
+  "GitHub timed out. PR Bell will retry automatically.": "GitHub svarede ikke i tide. PR Bell prøver igen automatisk.",
+  "Hide panel": "Skjul panel",
+  "Inbox unavailable": "Indbakken er ikke tilgængelig",
+  "Install GitHub CLI (gh) to check your inbox.": "Installer GitHub CLI (gh) for at tjekke din indbakke.",
+  "Interval in minutes": "Interval i minutter",
+  "My PRs": "Mine PR'er",
+  "Next check at %1": "Næste tjek kl. %1",
+  "No open PRs": "Ingen åbne PR'er",
+  "No reviews requested": "Ingen anmodninger om gennemgang",
+  "No unread comments": "Ingen ulæste kommentarer",
+  "Open PR Bell": "Åbn PR Bell",
+  "Open on GitHub": "Åbn på GitHub",
+  "Quit PR Bell": "Afslut PR Bell",
+  "Refresh": "Opdater",
+  "Select a thread": "Vælg en tråd",
+  "Settings": "Indstillinger",
+  "Shortcuts": "Genveje",
+  "Sign in with gh auth login, then refresh.": "Log ind med gh auth login, og opdater så.",
+  "Start in the system tray.": "Start i systembakken.",
+  "Switch tabs": "Skift fane",
+  "System tray unavailable. Keep this window open for alerts.": "Systembakken er ikke tilgængelig. Hold vinduet åbent for at få beskeder.",
+  "The tray keeps checking while the panel is hidden. Press Q in the inbox to quit.": "Der tjekkes stadig, mens panelet er skjult. Tryk på Q i indbakken for at afslutte.",
+  "To review": "Til gennemgang"
+}

@@ -1,0 +1,55 @@
+#!/bin/bash
+# Respond to exactly the read-only CLI calls the app makes.
+set -eu
+[[ $# == 5 && $1 == api && $2 == --hostname && $3 == github.com && $4 == --include ]] || exit 10
+endpoint=$5
+mode=normal
+if [[ -f "$0.mode" ]]; then
+    mode=$(cat "$0.mode")
+    echo "$endpoint" >> "$0.calls"
+fi
+case $mode in
+    auth) echo 'gh auth login' >&2; exit 1 ;;
+    limited) printf 'HTTP/2.0 429 Too Many Requests\r\nRetry-After: 480\r\n\r\n{}'; exit 1 ;;
+    bad) printf 'HTTP/2.0 200 OK\n\ninvalid'; exit 0 ;;
+esac
+printf 'HTTP/2.0 200 OK\r\nX-Poll-Interval: 60\r\n'
+if [[ $mode == pages && $endpoint == notifications*page=1 ]]; then
+    printf 'Link: <https://api.github.com/notifications?page=2>; rel="next"\r\n'
+fi
+printf '\r\n'
+if [[ $mode == empty ]]; then
+    if [[ $endpoint == notifications* ]]; then echo '[]'; else echo '{"items":[]}'; fi
+elif [[ $endpoint == search/issues*review-requested* ]]; then
+    cat <<'JSON'
+{"items":[
+ {"html_url":"https://github.com/orbit/desktop/pull/482","title":"Keep the search field focused when switching workspaces","updated_at":"2026-04-15T12:15:00Z"},
+ {"html_url":"https://github.com/orbit/engine/pull/361","title":"Cache thumbnail previews for recent projects","updated_at":"2026-04-15T10:20:00Z"},
+ {"html_url":"https://github.com/atlas/docs/pull/102","title":"Document keyboard navigation in the quick start guide","updated_at":"2026-04-14T19:35:00Z"},
+ {"html_url":"https://github.com/orbit/desktop/pull/467","title":"Restore the last active tab on startup","updated_at":"2026-04-14T11:00:00Z"},
+ {"html_url":"https://github.com/atlas/site/pull/88","title":"Improve contrast in the light theme","updated_at":"2026-04-13T16:00:00Z"}
+]}
+JSON
+elif [[ $endpoint == search/issues*author* ]]; then
+    cat <<'JSON'
+{"items":[
+ {"html_url":"https://github.com/orbit/desktop/pull/471","title":"Add a shortcut for the command palette","updated_at":"2026-04-13T11:00:00Z"},
+ {"html_url":"https://github.com/atlas/site/pull/86","title":"Fix the table of contents on smaller screens","updated_at":"2026-04-12T10:25:00Z"}
+]}
+JSON
+elif [[ $endpoint == notifications*page=2 ]]; then
+    echo '[{"unread":true,"subject":{"type":"Issue","title":"Another thread","url":"https://api.github.com/repos/atlas/site/issues/91","latest_comment_url":"https://api.github.com/repos/atlas/site/issues/comments/964"}}]'
+elif [[ $endpoint == notifications* ]]; then
+    cat <<'JSON'
+[
+ {"unread":true,"updated_at":"2026-04-15T11:20:00Z","subject":{"type":"PullRequest","title":"Add a shortcut for the command palette","url":"https://api.github.com/repos/orbit/desktop/pulls/471","latest_comment_url":"https://api.github.com/repos/orbit/desktop/pulls/comments/7081"}},
+ {"unread":true,"updated_at":"2026-04-14T09:10:00Z","subject":{"type":"Issue","title":"Restore the previous window size after an update","url":"https://api.github.com/repos/atlas/site/issues/84","latest_comment_url":"https://api.github.com/repos/atlas/site/issues/comments/963"}},
+ {"unread":false,"subject":{"type":"Issue","url":"https://api.github.com/repos/atlas/site/issues/75","latest_comment_url":"https://api.github.com/repos/atlas/site/issues/comments/928"}},
+ {"unread":true,"reason":"comment","subject":{"type":"PullRequest","url":"https://api.github.com/repos/orbit/desktop/pulls/1","latest_comment_url":null}},
+ {"unread":true,"subject":{"type":"CheckSuite","title":"A workflow"}},
+ {"unread":true,"subject":{"type":"Issue","url":"https://other.invalid/repos/atlas/site/issues/76","latest_comment_url":"https://api.github.com/repos/atlas/site/issues/comments/930"}}
+]
+JSON
+else
+    exit 11
+fi

@@ -1,0 +1,17 @@
+[Desktop Entry]
+Type=Application
+Name=PR Bell
+Name[es]=PR Bell
+Name[da]=PR Bell
+Name[ar]=PR Bell
+Comment=Watch GitHub pull requests and unread comments
+Comment[es]=Consulta tus PR de GitHub y los comentarios sin leer
+Comment[da]=Følg pull requests og ulæste kommentarer på GitHub
+Comment[ar]=تابع طلبات الدمج والتعليقات غير المقروءة على GitHub
+Exec=prbell
+Icon=prbell
+Terminal=false
+Categories=Development;
+Keywords=GitHub;notifications;review;pull requests;comments;
+Keywords[es]=GitHub;notificaciones;revisiones;PR;comentarios;
+StartupWMClass=prbell

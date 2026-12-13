@@ -1,0 +1,53 @@
+{
+  "%Ln of mine": {
+    "one": "%Ln of mine",
+    "other": "%Ln of mine"
+  },
+  "%Ln to review": {
+    "one": "%Ln to review",
+    "other": "%Ln to review"
+  },
+  "%Ln unread threads": {
+    "one": "%Ln unread thread",
+    "other": "%Ln unread threads"
+  },
+  "Alerts off": "Alerts off",
+  "All caught up": "All caught up",
+  "Checking GitHub…": "Checking GitHub…",
+  "Close panel or hide in tray": "Close panel or hide in tray",
+  "Comments": "Comments",
+  "Could not deliver a desktop notification.": "Could not deliver a desktop notification.",
+  "Could not open your browser.": "Could not open your browser.",
+  "Could not reach GitHub. Check your connection and gh auth status.": "Could not reach GitHub. Check your connection and gh auth status.",
+  "Could not read or save preferences.": "Could not read or save preferences.",
+  "Desktop notifications": "Desktop notifications",
+  "Done": "Done",
+  "GitHub  ·  Updated at %1": "GitHub  ·  Updated at %1",
+  "GitHub denied access. Check repo and notifications permissions in gh.": "GitHub denied access. Check repo and notifications permissions in gh.",
+  "GitHub rate limit reached. PR Bell will retry automatically.": "GitHub rate limit reached. PR Bell will retry automatically.",
+  "GitHub returned an unexpected response.": "GitHub returned an unexpected response.",
+  "GitHub returned incomplete results. Try again later.": "GitHub returned incomplete results. Try again later.",
+  "GitHub timed out. PR Bell will retry automatically.": "GitHub timed out. PR Bell will retry automatically.",
+  "Hide panel": "Hide panel",
+  "Inbox unavailable": "Inbox unavailable",
+  "Install GitHub CLI (gh) to check your inbox.": "Install GitHub CLI (gh) to check your inbox.",
+  "Interval in minutes": "Interval in minutes",
+  "My PRs": "My PRs",
+  "Next check at %1": "Next check at %1",
+  "No open PRs": "No open PRs",
+  "No reviews requested": "No reviews requested",
+  "No unread comments": "No unread comments",
+  "Open PR Bell": "Open PR Bell",
+  "Open on GitHub": "Open on GitHub",
+  "Quit PR Bell": "Quit PR Bell",
+  "Refresh": "Refresh",
+  "Select a thread": "Select a thread",
+  "Settings": "Settings",
+  "Shortcuts": "Shortcuts",
+  "Sign in with gh auth login, then refresh.": "Sign in with gh auth login, then refresh.",
+  "Start in the system tray.": "Start in the system tray.",
+  "Switch tabs": "Switch tabs",
+  "System tray unavailable. Keep this window open for alerts.": "System tray unavailable. Keep this window open for alerts.",
+  "The tray keeps checking while the panel is hidden. Press Q in the inbox to quit.": "The tray keeps checking while the panel is hidden. Press Q in the inbox to quit.",
+  "To review": "To review"
+}

@@ -1,0 +1,53 @@
+{
+  "%Ln of mine": {
+    "one": "%Ln propia",
+    "other": "%Ln propias"
+  },
+  "%Ln to review": {
+    "one": "%Ln por revisar",
+    "other": "%Ln por revisar"
+  },
+  "%Ln unread threads": {
+    "one": "%Ln hilo sin leer",
+    "other": "%Ln hilos sin leer"
+  },
+  "Alerts off": "Avisos desactivados",
+  "All caught up": "Todo al día",
+  "Checking GitHub…": "Consultando GitHub…",
+  "Close panel or hide in tray": "Cerrar el panel u ocultar en la bandeja",
+  "Comments": "Comentarios",
+  "Could not deliver a desktop notification.": "No se pudo enviar el aviso al escritorio.",
+  "Could not open your browser.": "No se pudo abrir el navegador.",
+  "Could not reach GitHub. Check your connection and gh auth status.": "No se pudo conectar con GitHub. Comprueba la conexión y ejecuta gh auth status.",
+  "Could not read or save preferences.": "No se pudieron leer o guardar los ajustes.",
+  "Desktop notifications": "Notificaciones de escritorio",
+  "Done": "Listo",
+  "GitHub  ·  Updated at %1": "GitHub  ·  Actualizado a las %1",
+  "GitHub denied access. Check repo and notifications permissions in gh.": "GitHub denegó el acceso. Comprueba los permisos repo y notifications en gh.",
+  "GitHub rate limit reached. PR Bell will retry automatically.": "Se alcanzó el límite de GitHub. PR Bell volverá a intentarlo automáticamente.",
+  "GitHub returned an unexpected response.": "GitHub devolvió una respuesta inesperada.",
+  "GitHub returned incomplete results. Try again later.": "GitHub devolvió resultados incompletos. Inténtalo más tarde.",
+  "GitHub timed out. PR Bell will retry automatically.": "GitHub tardó demasiado en responder. PR Bell volverá a intentarlo automáticamente.",
+  "Hide panel": "Ocultar panel",
+  "Inbox unavailable": "Bandeja no disponible",
+  "Install GitHub CLI (gh) to check your inbox.": "Instala GitHub CLI (gh) para consultar tu bandeja.",
+  "Interval in minutes": "Intervalo en minutos",
+  "My PRs": "Mis PR",
+  "Next check at %1": "Próxima consulta a las %1",
+  "No open PRs": "No tienes PR abiertas",
+  "No reviews requested": "No tienes revisiones pendientes",
+  "No unread comments": "No hay comentarios sin leer",
+  "Open PR Bell": "Abrir PR Bell",
+  "Open on GitHub": "Abrir en GitHub",
+  "Quit PR Bell": "Salir de PR Bell",
+  "Refresh": "Actualizar",
+  "Select a thread": "Seleccionar un hilo",
+  "Settings": "Ajustes",
+  "Shortcuts": "Atajos",
+  "Sign in with gh auth login, then refresh.": "Inicia sesión con gh auth login y pulsa Actualizar.",
+  "Start in the system tray.": "Iniciar en la bandeja del sistema.",
+  "Switch tabs": "Cambiar de pestaña",
+  "System tray unavailable. Keep this window open for alerts.": "Bandeja del sistema no disponible. Mantén la ventana abierta para recibir avisos.",
+  "The tray keeps checking while the panel is hidden. Press Q in the inbox to quit.": "Las consultas continúan con el panel oculto. Pulsa Q en la lista para salir.",
+  "To review": "Por revisar"
+}

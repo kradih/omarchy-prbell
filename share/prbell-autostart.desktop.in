@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=PR Bell
+Comment=Watch GitHub from the system tray
+Exec=@CMAKE_INSTALL_PREFIX@/bin/prbell --background
+Icon=prbell
+Terminal=false
