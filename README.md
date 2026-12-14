@@ -10,14 +10,14 @@ PR Bell shows GitHub review requests, your open pull requests, and unread commen
 | My PRs | Pull requests you opened that are still open, including drafts. |
 | Comments | Unread pull request and issue threads whose latest notification links to a comment or review. |
 
-Click a row to open it in your browser. The Comments tab shows one row per thread and links to the latest available comment. A pull request can appear in more than one tab. GitHub sometimes omits the comment link. Those threads stay out of the count, but you can still find them in your [GitHub inbox](https://github.com/notifications).
+Click anywhere on a row to open its GitHub link in your default browser via `xdg-open`. The Comments tab shows one row per thread and links to the latest available comment. A pull request can appear in more than one tab. GitHub sometimes omits the comment link. Those threads stay out of the count, but you can still find them in your [GitHub inbox](https://github.com/notifications).
 
 ## Install
 
-On Omarchy, install the build tools, Qt 6, LayerShellQt, D-Bus, and GitHub CLI.
+On Omarchy, install the build tools, Qt 6, LayerShellQt, D-Bus, GitHub CLI, and XDG utilities.
 
 ```sh
-omarchy-pkg-add base-devel cmake dbus github-cli layer-shell-qt qt6-base qt6-declarative qt6-svg qt6-wayland wayland
+omarchy-pkg-add base-devel cmake dbus github-cli layer-shell-qt qt6-base qt6-declarative qt6-svg qt6-wayland wayland xdg-utils
 ```
 
 Check the active github.com account with `gh auth status`. If needed, sign in with `gh auth login --hostname github.com`. The account needs access to notifications and the repositories you want to monitor.

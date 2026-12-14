@@ -1,4 +1,3 @@
-#include <QDesktopServices>
 #include <QDir>
 #include <QFile>
 #include <QJsonDocument>
@@ -11,6 +10,7 @@
 #include <QQuickStyle>
 #include <QQuickWindow>
 #include <QRegularExpression>
+#include <QScopeGuard>
 #include <QTemporaryDir>
 #include <QtTest>
 
@@ -163,16 +163,6 @@ QMap<QString, bool> translatables(const QString &folder, QStringList *problems) 
 }
 
 } // namespace
-
-class TestBrowser : public QObject {
-    Q_OBJECT
-public:
-    TestBrowser() { QDesktopServices::setUrlHandler("https", this, "open"); }
-    ~TestBrowser() override { QDesktopServices::unsetUrlHandler("https"); }
-    QList<QUrl> links;
-public slots:
-    void open(const QUrl &url) { links << url; }
-};
 
 class PrBellTests : public QObject {
     Q_OBJECT
@@ -545,20 +535,42 @@ private slots:
         click("tab2");
         QCOMPARE(window->property("section").toInt(), 2);
         QCOMPARE(list->property("currentIndex").toInt(), 0);
-        TestBrowser browser;
+        // Isolate the opener so even a failed test cannot launch a real browser.
+        const auto path = qgetenv("PATH");
+        const auto restorePath = qScopeGuard([path] { qputenv("PATH", path); });
+        QVERIFY(qputenv("PATH", dir.path().toLocal8Bit()));
+        click("row0");
+        QVERIFY(window->isVisible());
+        QCOMPARE(backend.error(), "Could not open your browser.");
+
+        const QString opener = dir.filePath("xdg-open");
+        QVERIFY(write(opener, "#!/bin/sh\n[ \"$#\" = 1 ] || exit 1\nprintf '%s\\n' \"$1\" >> \"$0.urls\"\n"));
+        QVERIFY(QFile::setPermissions(opener, QFile::ReadOwner | QFile::ExeOwner));
+        QStringList expected;
+        auto checkOpened = [&](const QString &url) {
+            expected << url;
+            QTRY_COMPARE(lines(opener + ".urls"), expected.size());
+            QFile log(opener + ".urls");
+            QVERIFY(log.open(QIODevice::ReadOnly));
+            QCOMPARE(QString::fromUtf8(log.readAll()).split('\n', Qt::SkipEmptyParts), expected);
+            QVERIFY(backend.error().isEmpty());
+            QVERIFY(!window->isVisible());
+            showPanel();
+        };
         QTest::keyClick(window, Qt::Key_Space);
-        QCOMPARE(browser.links, QList<QUrl>{QUrl("https://github.com/orbit/desktop/pull/471#discussion_r7081")});
-        QVERIFY(!window->isVisible());
-        showPanel();
+        checkOpened("https://github.com/orbit/desktop/pull/471#discussion_r7081");
         QCOMPARE(window->property("section").toInt(), 2);
         QTRY_VERIFY(item(window->contentItem(), "row1"));
         click("row1");
-        QCOMPARE(browser.links.size(), 2);
-        QCOMPARE(browser.links.last(), QUrl("https://github.com/atlas/site/issues/84#issuecomment-963"));
-        QVERIFY(!window->isVisible());
-        showPanel();
+        checkOpened("https://github.com/atlas/site/issues/84#issuecomment-963");
+        click("tab1");
+        click("row1");
+        checkOpened("https://github.com/atlas/site/pull/86");
+        click("tab0");
+        click("row2");
+        checkOpened("https://github.com/atlas/docs/pull/102");
         QVERIFY(!backend.openItem(QUrl("https://other.invalid/example")));
-        QCOMPARE(browser.links.size(), 2);
+        QCOMPARE(lines(opener + ".urls"), expected.size());
 
         const auto *settings = window->findChild<QObject *>("settings");
         QVERIFY(settings);

@@ -1,6 +1,6 @@
 #include "backend.h"
 
-#include <QDesktopServices>
+#include <QProcess>
 #include <QStandardPaths>
 
 Backend::Backend(GitHub &github, const QString &settingsFile)
@@ -64,7 +64,8 @@ void Backend::setNotificationError(bool failed) {
 bool Backend::openItem(const QUrl &url) {
     if (!m_previous.values().contains(url))
         return false;
-    m_browserError = !QDesktopServices::openUrl(url);
+    // Let the desktop open the link independently of the panel's Wayland surface.
+    m_browserError = !QProcess::startDetached("xdg-open", {url.toString(QUrl::FullyEncoded)});
     emit stateChanged();
     return !m_browserError;
 }
