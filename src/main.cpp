@@ -15,6 +15,7 @@
 #include <memory>
 
 #include "backend.h"
+#include "paneldismissal.h"
 #include "theme.h"
 #include "translator.h"
 #include "tray.h"
@@ -85,6 +86,7 @@ int main(int argc, char *argv[]) {
             layer->setMargins(QMargins(0, 10, 12, 0));
             layer->setKeyboardInteractivity(Layer::KeyboardInteractivityOnDemand);
             layer->setActivateOnShow(true);
+            installPanelDismissal(*window);
         }
         app.setQuitOnLastWindowClosed(false);
         QObject::connect(&backend, &Backend::stateChanged, &app, [&backend] {

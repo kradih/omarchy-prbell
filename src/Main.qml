@@ -62,7 +62,6 @@ ApplicationWindow {
         if (backend.trayAvailable) win.hide()
         else Qt.quit()
     }
-    onActiveChanged: if (!active && visible && backend.trayAvailable) hide()
     onVisibleChanged: {
         if (!visible) {
             help.close()

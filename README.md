@@ -17,7 +17,7 @@ Click a row to open it in your browser. The Comments tab shows one row per threa
 On Omarchy, install the build tools, Qt 6, LayerShellQt, D-Bus, and GitHub CLI.
 
 ```sh
-omarchy-pkg-add base-devel cmake dbus github-cli layer-shell-qt qt6-base qt6-declarative qt6-svg qt6-wayland
+omarchy-pkg-add base-devel cmake dbus github-cli layer-shell-qt qt6-base qt6-declarative qt6-svg qt6-wayland wayland
 ```
 
 Check the active github.com account with `gh auth status`. If needed, sign in with `gh auth login --hostname github.com`. The account needs access to notifications and the repositories you want to monitor.
@@ -61,11 +61,13 @@ PR Bell uses read-only `gh api` requests. It never marks notifications as read. 
 | Esc | Close a dialog or hide the panel |
 | Q | Quit PR Bell and stop polling |
 
-Click the tray icon again, click outside the panel, or open a link to hide the panel. Polling continues in the background. The selected tab stays active when you reopen the panel. Middle-click the tray icon to request a refresh.
+On Hyprland, moving the pointer across the gap between the bar and the panel keeps the panel open. Click outside it, click the tray icon again, or open a link to hide it. Polling continues in the background. The selected tab stays active when you reopen the panel. Middle-click the tray icon to request a refresh.
 
 ## Development
 
 PR Bell uses C++17 and Qt Quick. It follows the Omarchy theme and language. English is the default, with optional Arabic, Danish, and Spanish translations.
+
+The panel uses the [Hyprland focus grab protocol](protocols/hyprland-focus-grab-v1.xml) to handle outside clicks. Access to the Wayland surface requires Qt private GUI headers. Rebuild PR Bell after a Qt upgrade.
 
 Run `bin/test` to build and run the test suites offscreen. The tests use a simulated `gh` command, temporary directories, and a private D-Bus session. To preview the panel with sample data without contacting GitHub, run this command from the project directory.
 
@@ -75,4 +77,4 @@ PATH="$PWD/tests/fixtures:$PATH" omarchy agent look app --language en -- ./build
 
 ## License
 
-[MIT](LICENSE)
+[MIT](LICENSE). The [Wayland protocol definition](protocols/hyprland-focus-grab-v1.xml) includes its own license.

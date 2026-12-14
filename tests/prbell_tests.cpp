@@ -587,9 +587,22 @@ private slots:
         click("hide");
         QVERIFY(!window->isVisible());
         showPanel();
+        // The pointer can focus another window while crossing the gap
+        // between the bar and the panel, before it reaches the first row.
         QQuickWindow other;
+        other.resize(40, 40);
         other.show();
         other.requestActivate();
+        QVERIFY(QTest::qWaitForWindowActive(&other));
+        QVERIFY(!window->isActive());
+        QVERIFY(window->isVisible());
+        other.hide();
+        window->requestActivate();
+        QVERIFY(QTest::qWaitForWindowActive(window));
+        click("tab0");
+        QCOMPARE(window->property("section").toInt(), 0);
+        QVERIFY(window->isVisible());
+        QTest::keyClick(window, Qt::Key_Escape);
         QTRY_VERIFY(!window->isVisible());
 
         QVERIFY2(warnings.isEmpty(), qPrintable(warnings.join('\n')));

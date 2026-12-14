@@ -20,7 +20,7 @@ jobs:
       - name: Install build and test dependencies
         run: |
           pacman -Syu --noconfirm --needed base-devel cmake dbus git github-cli layer-shell-qt \
-            noto-fonts qt6-base qt6-declarative qt6-svg qt6-wayland
+            noto-fonts qt6-base qt6-declarative qt6-svg qt6-wayland wayland
 
       - uses: actions/checkout@v4
         with:

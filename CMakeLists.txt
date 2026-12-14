@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.21)
-project(prbell LANGUAGES CXX)
+project(prbell LANGUAGES C CXX)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -10,7 +10,7 @@ if(NOT CMAKE_BUILD_TYPE)
 endif()
 
 find_package(LayerShellQt REQUIRED)
-find_package(Qt6 REQUIRED COMPONENTS Core Gui Network Qml Quick QuickControls2 DBus Test)
+find_package(Qt6 REQUIRED COMPONENTS Core Gui GuiPrivate WaylandClient Network Qml Quick QuickControls2 DBus Test)
 
 # Everything but main.cpp, shared by the app and the tests, so each source
 # compiles once and a new file in src/ needs no line here.
@@ -20,6 +20,9 @@ add_library(prbell_core STATIC ${prbell_sources})
 target_include_directories(prbell_core PUBLIC src)
 target_link_libraries(prbell_core PUBLIC
   Qt6::Core Qt6::Gui Qt6::Network Qt6::Qml Qt6::Quick Qt6::QuickControls2 Qt6::DBus)
+target_link_libraries(prbell_core PRIVATE Qt6::GuiPrivate Qt6::WaylandClient Wayland::Client)
+qt6_generate_wayland_protocol_client_sources(prbell_core PRIVATE_CODE FILES
+  ${CMAKE_CURRENT_SOURCE_DIR}/protocols/hyprland-focus-grab-v1.xml)
 target_compile_options(prbell_core PUBLIC -Wall -Wextra)
 
 add_executable(prbell src/main.cpp src/resources.qrc)
@@ -38,7 +41,7 @@ include(GNUInstallDirs)
 install(TARGETS prbell RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
 install(FILES share/prbell.desktop DESTINATION ${CMAKE_INSTALL_DATADIR}/applications)
 install(FILES share/prbell.svg DESTINATION ${CMAKE_INSTALL_DATADIR}/icons/hicolor/scalable/apps)
-install(FILES LICENSE DESTINATION ${CMAKE_INSTALL_DATADIR}/licenses/prbell)
+install(FILES LICENSE protocols/hyprland-focus-grab-v1.xml DESTINATION ${CMAKE_INSTALL_DATADIR}/licenses/prbell)
 
 # Test the installed app's D-Bus protocol without touching the actual tray.
 add_executable(tray_tests tests/tray_tests.cpp)
